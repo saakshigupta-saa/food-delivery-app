@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Crave</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-image: url('https://e1.pxfuel.com/desktop-wallpaper/20/936/desktop-wallpaper-catering-menu-backgrounds-material-food-menu.jpg');
+            /* Add your image path here */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: black;
+            line-height: 1.6;
+        }
+
+        header,
+        footer {
+            position: relative;
+            background: radial-gradient(circle at top left, #6a1b9a,pink 70%);
+            padding: 60px 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #1e1e1e;
+            padding: 15px 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: palevioletred;
+            margin: 10px 20px;
+            font-weight: bold;
+            position: relative;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        nav a::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: purple;
+            transition: width 0.3s;
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+        }
+
+        nav a:hover {
+            color:pink;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.4em;
+            color:plum;
+            box-shadow: 0 0 10px #ad1457;
+        }
+
+        .filter-bar {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background-color:lightpink;
+            border: 1px solid plum;
+            color:black;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color:pink;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            display: none;
+            background: linear-gradient(145deg, #1b1b1b, #222);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.1);
+            transition: transform 0.3s, opacity 0.4s;
+            opacity: 0;
+            transition-delay: 0.2s;
+        }
+
+        .menu-item.show {
+            display: block;
+            opacity: 1;
+            transition-delay: 0.1s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-7px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 255, 255, 0.2);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .menu-item h3 {
+            margin-bottom: 10px;
+            color:plum;
+            font-size: 1.4em;
+        }
+
+        .price {
+            font-weight: bold;
+            color:aliceblue;
+        }
+
+        .description {
+            font-size: 0.95em;
+            color:beige;
+            margin-top: 8px;
+            word-wrap: break-word;
+        }
+
+        footer {
+            margin-top: 60px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 1.6em;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 80%;
+                margin: 8px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CampusCrave-Menu</h1>
+        <hr style color="black">
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html">Order</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all" aria-label="Show all menu items">All</button>
+            <button class="filter-btn" data-filter="mains" aria-label="Show main dishes">Mains</button>
+            <button class="filter-btn" data-filter="drinks" aria-label="Show drinks">Drinks</button>
+            <button class="filter-btn" data-filter="snacks" aria-label="Show snacks">Snacks</button>
+        </div>
+
+        
+
+        <div class="menu-grid">
+            <div class="menu-item" data-category="mains">
+                <img src="https://i.pinimg.com/originals/1f/3f/d5/1f3fd5e8b05447aa61ebb0e6374793ab.png"
+                    alt="Teal Tacos" />
+                <h3>Teal Tacos</h3>
+                <span class="price">$8.99</span>
+                <p class="description">Crispy tortillas filled with seasoned beef, lettuce, cheese & teal sauce.</p>
+            </div>
+
+            <div class="menu-item" data-category="snacks">
+                <img src="https://tse1.mm.bing.net/th?id=OIP.UJnPFr8c1bCSVq9FxE1HMgHaHb&pid=Api&P=0&h=180"
+                    alt="Coral Fries" />
+                <h3>Coral Fries</h3>
+                <span class="price">$3.50</span>
+                <p class="description">Crispy seasoned fries with a hint of chili-lime zest.</p>
+            </div>
+
+            <div class="menu-item" data-category="drinks">
+                <img src="http://abeautifulmess.com/wp-content/uploads/2019/07/mojito-recipe-1-1.jpg"
+                    alt="Minty Mojito" />
+                <h3>Minty Mojito</h3>
+                <span class="price">$3.99</span>
+                <p class="description">Sparkling lime soda with muddled mint and a splash of sweetness.</p>
+            </div>
+
+            <div class="menu-item" data-category="mains">
+                <img src="https://www.jessicagavin.com/wp-content/uploads/2020/07/avocado-toast-11.jpg"
+                    alt="Aqua Avocado Toast" />
+                <h3>Aqua Avocado Toast</h3>
+                <span class="price">$6.50</span>
+                <p class="description">Toasted sourdough with smashed avocado, radish slices & chili flakes.</p>
+            </div>
+
+            <div class="menu-item" data-category="drinks">
+                <img src="https://www.theconsciousplantkitchen.com/wp-content/uploads/2023/06/Blue-Spirulina-Smoothie-683x1024.jpg"
+                    alt="Blue Wave Smoothie" />
+                <h3>Blue Wave Smoothie</h3>
+                <span class="price">$4.75</span>
+                <p class="description">Refreshing blend of blueberries, banana, coconut milk & mint.</p>
+            </div>
+
+            <div class="menu-item" data-category="mains">
+                <img src="https://www.northcoastseafoods.com/cdn/shop/products/SalmonKelpOceanBurger_herosquare_1200x.jpg?v=1655751055"
+                    alt="Ocean Burger" />
+                <h3>Ocean Burger</h3>
+                <span class="price">$10.99</span>
+                <p class="description">Grilled patty topped with melted cheese, tomato, lettuce & spicy mayo.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 Teal Bites • Taste the Teal
+    </footer>
+
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+
+                menuItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        item.classList.add('show');
+                    } else {
+                        item.classList.remove('show');
+                    }
+                });
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.filter-btn[data-filter="all"]').click();
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Now | Teal Bites</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #121212;
+      color: #e0f7fa;
+    }
+
+    header {
+      position: relative;
+      background: radial-gradient(circle at top left, #6a1b9a, pink 70%);
+      padding: 60px 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #fff;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #1e1e1e;
+      padding: 10px 0;
+    }
+
+    nav a {
+      color: darkmagenta;
+      margin: 0 15px;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: papayawhip;
+    }
+
+    section {
+      padding: 50px 20px;
+      text-align: center;
+      background-image: url('https://media.istockphoto.com/photos/restaurant-gourmet-food-on-dark-background-picture-id902558446?k=20&m=902558446&s=170667a&w=0&h=-mr8LaG_pKDXhwA5n-jkYeqMsKwUtNdSFIIggfjicu0=');
+      /* Add your image path here */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.4em;
+      color: plum;
+
+
+    }
+
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 30px;
+      background-color:black(0, 0, 0, 0.6);
+      /* Adding a semi-transparent background */
+      padding: 30px;
+      border-radius: 8px;
+    }
+
+    input,
+    textarea,
+    select {
+      padding: 12px;
+      background-color:#121212;
+      border: none;
+      border-radius: 6px;
+      color:white;
+      font-size: 1em;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #aaa;
+    }
+
+    button[type="submit"] {
+      background-color:palevioletred;
+      color: white;
+      padding: 12px;
+      font-size: 1em;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color:lightpink;
+      transform: scale(1.05);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border: 2px solid palevioletred;
+      outline: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #1e1e1e;
+      color: pink;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>CampusCrave</h1>
+    <hr>
+    <p>smart food delivery at iit patna</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="order.html">Order</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section>
+    <h2>Place Your Order</h2>
+    <p>Fresh, fast, and just a few clicks away!</p>
+
+    <form action="/submit-order.php" method="post">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <input type="hostel number" name="hostel number" placeholder="Your hostel" required />
+      
+      <select name="dish" required>
+        <option value="" disabled selected>Select a Dish</option>
+        <option value="Ocean burger">Ocean Burger</option>
+        <option value="Teal Tacos">Teal Tacos</option>
+        <option value="Coral Fries">Coral Fries</option>
+        <option value="Minty Mojito">Minty Mojito</option>
+        <option value="Aqua Avocado Toast">Aqua Avocado Toast</option>
+        <option value="Blue Wave">Blue Wave</option>
+      </select>
+      <textarea name="instructions" rows="4" placeholder="Special instructions (optional)"></textarea>
+      <button type="submit">Submit Order</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Teal Bites. All rights reserved.
+  </footer>
+
+</body>
+
+</html>

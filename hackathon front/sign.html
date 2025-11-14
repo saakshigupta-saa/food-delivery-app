@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up | Campus Crave</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+            background-image: url('https://e1.pxfuel.com/desktop-wallpaper/20/936/desktop-wallpaper-catering-menu-backgrounds-material-food-menu.jpg');
+            /* Add your image path here */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: black;
+            line-height: 1.6;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .signup-container {
+      background: rgba(28, 28, 28, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid #f50057;
+      border-radius: 15px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 0 25px palevioletred(245, 0, 87, 0.4);
+      position: relative;
+    }
+
+    .signup-container::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, lightpink, transparent 70%);
+      filter: blur(50px);
+      z-index: -1;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: purple;
+    
+      text-shadow: 0 0 10px #9c27b0;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 8px;
+      background-color: #2a2a2a;
+      color: #fff;
+      font-size: 1em;
+      outline: none;
+      transition: box-shadow 0.3s;
+    }
+
+    input:focus {
+      box-shadow: 0 0 10px #9c27b0;
+      border: 1px solid #9c27b0;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background: plum;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 0 15px purple(245, 0, 87, 0.5);
+    }
+
+    button:hover {
+      background: pink;
+      transform: scale(1.03);
+      box-shadow: 0 0 20px palevioletred;
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: #b39ddb;
+    }
+
+    .footer-text a {
+      color: #f50057;
+      text-decoration: none;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 500px) {
+      .signup-container {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 1.6em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2>Create an Account</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <input type="password" placeholder="Confirm Password" required />
+      <button type="submit">Sign Up</button>
+    </form>
+    <div class="footer-text">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+</body>
+</html>
